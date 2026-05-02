@@ -246,6 +246,8 @@ function ServiceCard({ s }: { s: (typeof SERVICE_CARDS)[number] }) {
 
 export function Home() {
   const isMobile = useIsMobile();
+  const isTablet = useIsMobile(1280) && !isMobile;
+  const singleCol = isMobile || isTablet;
   const router = useRouter();
 
   return (
@@ -255,14 +257,14 @@ export function Home() {
         style={{
           minHeight: "100vh",
           position: "relative",
-          padding: isMobile ? "100px 20px 40px" : "96px 48px 48px",
+          padding: isMobile ? "100px 20px 40px" : isTablet ? "96px 32px 48px" : "96px 48px 48px",
           display: "grid",
-          gridTemplateColumns: isMobile ? "1fr" : "1fr 1.1fr",
-          gap: isMobile ? 40 : 48,
+          gridTemplateColumns: singleCol ? "1fr" : "1fr 1.1fr",
+          gap: singleCol ? 40 : 48,
           alignItems: "end",
         }}
       >
-        <div style={{ order: isMobile ? 2 : 1 }}>
+        <div style={{ order: singleCol ? 2 : 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 28 }}>
             <Diamond size={6} color="var(--gold)" />
             <span className="eyebrow-gold">Luxury Bridal Atelier · Est. 2014</span>
@@ -322,7 +324,7 @@ export function Home() {
 
         <div
           style={{
-            order: isMobile ? 1 : 2,
+            order: singleCol ? 1 : 2,
             width: "100%",
             aspectRatio: isMobile ? "4167 / 8534" : "3000 / 2500",
           }}
