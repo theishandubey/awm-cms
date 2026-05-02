@@ -261,7 +261,7 @@ export function Home() {
           display: "grid",
           gridTemplateColumns: singleCol ? "1fr" : "1fr 1.1fr",
           gap: singleCol ? 40 : 48,
-          alignItems: "start",
+          alignItems: "center",
         }}
       >
         <div style={{ order: singleCol ? 2 : 1 }}>
