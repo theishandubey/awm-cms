@@ -320,7 +320,13 @@ export function Home() {
           </div>
         </div>
 
-        <div style={{ order: isMobile ? 1 : 2, height: isMobile ? "60vh" : "78vh", minHeight: 420 }}>
+        <div
+          style={{
+            order: isMobile ? 1 : 2,
+            width: "100%",
+            aspectRatio: isMobile ? "4167 / 8534" : "3000 / 2500",
+          }}
+        >
           <HeroBridePortrait isMobile={isMobile} />
         </div>
       </section>
