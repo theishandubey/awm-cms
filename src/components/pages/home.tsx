@@ -14,8 +14,7 @@ const HeroBridePortrait = ({ isMobile }: { isMobile: boolean }) => (
       style={{
         width: "100%",
         height: "100%",
-        borderTopLeftRadius: isMobile ? "180px" : "50% 40%",
-        borderTopRightRadius: isMobile ? "180px" : "50% 40%",
+        borderRadius: 24,
         background: "linear-gradient(160deg, #E8DCC6 0%, #C9A776 55%, #8A5F2E 100%)",
         overflow: "hidden",
       }}
@@ -416,8 +415,7 @@ export function Home() {
                 style={{
                   width: "100%",
                   height: isMobile ? 320 : 460,
-                  borderTopLeftRadius: "50% 35%",
-                  borderTopRightRadius: "50% 35%",
+                  borderRadius: 24,
                   position: "relative",
                 }}
               >

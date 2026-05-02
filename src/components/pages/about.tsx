@@ -34,8 +34,7 @@ export function About() {
           className="ph ph-gold"
           style={{
             height: isMobile ? 400 : 560,
-            borderTopLeftRadius: "50% 35%",
-            borderTopRightRadius: "50% 35%",
+            borderRadius: 24,
           }}
         >
           <div className="ph-caption">AASTHA · LKO STUDIO</div>
@@ -127,8 +126,7 @@ export function About() {
                   className={`ph ${i % 3 === 0 ? "ph-dark" : i % 3 === 1 ? "" : "ph-gold"}`}
                   style={{
                     aspectRatio: "3/4",
-                    borderTopLeftRadius: "50% 30%",
-                    borderTopRightRadius: "50% 30%",
+                    borderRadius: 24,
                   }}
                 >
                   <div className="ph-caption">{name.toUpperCase()}</div>

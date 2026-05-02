@@ -165,8 +165,7 @@ export function Services() {
                 style={{
                   aspectRatio: "3/4",
                   width: "100%",
-                  borderTopLeftRadius: "50% 30%",
-                  borderTopRightRadius: "50% 30%",
+                  borderRadius: 24,
                 }}
               >
                 <div className="ph-caption">{s.title.toUpperCase()} · LOOK {s.n}</div>
