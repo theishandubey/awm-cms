@@ -92,7 +92,15 @@ const PlayGlyph = ({ size = 18, color = "currentColor" }: { size?: number; color
   </svg>
 );
 
-function ReelTile({ r }: { r: (typeof REELS)[number] }) {
+function ReelTile({
+  r,
+  mobile = false,
+  onEnded,
+}: {
+  r: (typeof REELS)[number];
+  mobile?: boolean;
+  onEnded?: () => void;
+}) {
   const [hovered, setHovered] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -107,11 +115,11 @@ function ReelTile({ r }: { r: (typeof REELS)[number] }) {
           el.pause();
         }
       },
-      { threshold: 0.25 },
+      { threshold: mobile ? 0.6 : 0.25 },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [mobile]);
 
   return (
     <a
@@ -151,7 +159,8 @@ function ReelTile({ r }: { r: (typeof REELS)[number] }) {
           src={r.video}
           poster={r.cover}
           muted
-          loop
+          loop={!mobile}
+          onEnded={onEnded}
           playsInline
           preload="metadata"
           aria-label={r.title}
@@ -281,6 +290,14 @@ export function ReelsSection({ variant = "full" }: { variant?: "full" | "compact
   const compact = variant === "compact";
   const reelsToShow = compact ? REELS.slice(0, 3) : REELS;
   const [ctaHover, setCtaHover] = useState(false);
+  const tileRefs = useRef<Array<HTMLDivElement | null>>([]);
+
+  const advanceFrom = (idx: number) => {
+    const next = tileRefs.current[(idx + 1) % reelsToShow.length];
+    if (next) {
+      next.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  };
 
   return (
     <section
@@ -436,19 +453,26 @@ export function ReelsSection({ variant = "full" }: { variant?: "full" | "compact
 
         {isMobile ? (
           <div
+            className="hidden-scroll"
             style={{
               display: "flex",
-              gap: 14,
+              gap: 16,
               overflowX: "auto",
               scrollSnapType: "x mandatory",
+              scrollBehavior: "smooth",
               WebkitOverflowScrolling: "touch",
-              margin: "0 -20px",
-              padding: "0 20px 16px",
+              paddingBottom: 16,
             }}
           >
-            {reelsToShow.map((r) => (
-              <div key={r.id} style={{ flex: "0 0 72%", scrollSnapAlign: "start" }}>
-                <ReelTile r={r} />
+            {reelsToShow.map((r, i) => (
+              <div
+                key={r.id}
+                ref={(el) => {
+                  tileRefs.current[i] = el;
+                }}
+                style={{ flex: "0 0 100%", scrollSnapAlign: "center" }}
+              >
+                <ReelTile r={r} mobile onEnded={() => advanceFrom(i)} />
               </div>
             ))}
           </div>
