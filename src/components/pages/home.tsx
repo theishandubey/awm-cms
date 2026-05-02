@@ -327,7 +327,7 @@ export function Home() {
             aspectRatio: isMobile ? "4167 / 8534" : "3000 / 2500",
           }}
         >
-          <HeroBridePortrait isMobile={isMobile} />
+          <HeroBridePortrait key={isMobile ? "mobile" : "desktop"} isMobile={isMobile} />
         </div>
       </section>
 
