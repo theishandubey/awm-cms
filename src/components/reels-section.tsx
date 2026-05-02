@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Diamond } from "./ornaments";
 import { useIsMobile } from "./use-is-mobile";
 
@@ -15,6 +14,7 @@ export const REELS = [
     caption: "A quiet moment before a very loud day.",
     cls: "ph-rose",
     cover: "/images/portfolio/bento-7.jpg",
+    video: "/videos/reels/reel-01.mp4",
     duration: "0:47",
     views: "284K",
     cat: "BRIDAL",
@@ -27,6 +27,7 @@ export const REELS = [
     caption: "Foundation, on unblended skin. Watch.",
     cls: "ph-maroon",
     cover: "/images/portfolio/bento-8.jpg",
+    video: "/videos/reels/reel-02.mp4",
     duration: "0:23",
     views: "1.2M",
     cat: "TECHNIQUE",
@@ -39,6 +40,7 @@ export const REELS = [
     caption: "Destination brief: City Palace courtyard.",
     cls: "ph-dune",
     cover: "/images/portfolio/look-10.jpg",
+    video: "/videos/reels/reel-03.mp4",
     duration: "1:12",
     views: "412K",
     cat: "DESTINATION",
@@ -51,6 +53,7 @@ export const REELS = [
     caption: "When the bride sees herself, we stop talking.",
     cls: "ph-gold",
     cover: "/images/portfolio/look-11.jpg",
+    video: "/videos/reels/reel-04.mp4",
     duration: "0:38",
     views: "896K",
     cat: "MOMENTS",
@@ -63,6 +66,7 @@ export const REELS = [
     caption: "Five looks. One morning. Backstage.",
     cls: "ph-ink",
     cover: "/images/portfolio/look-12.jpg",
+    video: "/videos/reels/reel-05.mp4",
     duration: "1:05",
     views: "521K",
     cat: "BACKSTAGE",
@@ -75,6 +79,7 @@ export const REELS = [
     caption: "Heirloom, set for Ananya.",
     cls: "ph-rose",
     cover: "/images/portfolio/look-13.jpg",
+    video: "/videos/reels/reel-06.mp4",
     duration: "0:19",
     views: "733K",
     cat: "DETAIL",
@@ -89,6 +94,25 @@ const PlayGlyph = ({ size = 18, color = "currentColor" }: { size?: number; color
 
 function ReelTile({ r }: { r: (typeof REELS)[number] }) {
   const [hovered, setHovered] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.play().catch(() => {});
+        } else {
+          el.pause();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <a
       href={r.url}
@@ -122,12 +146,16 @@ function ReelTile({ r }: { r: (typeof REELS)[number] }) {
           transition: "transform 0.8s cubic-bezier(.2,.7,.3,1)",
         }}
       >
-        <Image
-          src={r.cover}
-          alt={r.title}
-          fill
-          sizes="(max-width: 768px) 72vw, 33vw"
-          style={{ objectFit: "cover" }}
+        <video
+          ref={videoRef}
+          src={r.video}
+          poster={r.cover}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={r.title}
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
         />
         <div className="ph-caption">N° {r.id}</div>
       </div>
