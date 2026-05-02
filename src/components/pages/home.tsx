@@ -3,44 +3,122 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { CornerFlourish, Diamond, Medallion } from "@/components/ornaments";
 import { ReelsSection } from "@/components/reels-section";
 import { useIsMobile } from "@/components/use-is-mobile";
 
-const HeroBridePortrait = ({ isMobile }: { isMobile: boolean }) => (
-  <div style={{ position: "relative", width: "100%", height: "100%" }}>
-    <div
-      className="ph"
-      style={{
-        width: "100%",
-        height: "100%",
-        borderRadius: 24,
-        overflow: "hidden",
-        position: "relative",
-      }}
-    >
-      <Image
-        src={isMobile ? "/images/hero/banner-1-phone.png" : "/images/hero/banner-1.png"}
-        alt="AWM bride — signature look"
-        fill
-        preload
-        sizes={isMobile ? "100vw" : "55vw"}
-        style={{ objectFit: "cover" }}
-      />
+const HERO_SLIDES = [
+  {
+    src: "/images/hero/banner-1.png",
+    srcMobile: "/images/hero/banner-1-phone.png",
+    alt: "AWM bride — signature look",
+    caption: "BRIDE · NISHA · JAIPUR 2025",
+  },
+  {
+    src: "/images/hero/banner-2.png",
+    srcMobile: "/images/hero/banner-2-phone.png",
+    alt: "AWM bride — second signature",
+    caption: "BRIDE · 002",
+  },
+  {
+    src: "/images/hero/banner-3.png",
+    srcMobile: "/images/hero/banner-3-phone.png",
+    alt: "AWM bride — third signature",
+    caption: "BRIDE · 003",
+  },
+];
+
+const HeroBridePortrait = ({ isMobile }: { isMobile: boolean }) => {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const id = setInterval(() => setActive((i) => (i + 1) % HERO_SLIDES.length), 8000);
+    return () => clearInterval(id);
+  }, [paused]);
+
+  return (
+    <div style={{ position: "relative", width: "100%", height: "100%" }}>
       <div
+        className="ph"
         style={{
-          position: "absolute",
-          inset: 0,
-          background: "radial-gradient(ellipse at 50% 40%, rgba(251,246,238,0.25), transparent 60%)",
+          width: "100%",
+          height: "100%",
+          borderRadius: 24,
+          overflow: "hidden",
+          position: "relative",
         }}
-      />
-      <div className="ph-caption" style={{ bottom: 20, left: 20 }}>
-        BRIDE · NISHA · JAIPUR 2025
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        {HERO_SLIDES.map((slide, i) => (
+          <div
+            key={slide.src}
+            style={{
+              position: "absolute",
+              inset: 0,
+              opacity: i === active ? 1 : 0,
+              transition: "opacity 800ms ease-in-out",
+            }}
+          >
+            <Image
+              src={isMobile ? slide.srcMobile : slide.src}
+              alt={slide.alt}
+              fill
+              sizes={isMobile ? "100vw" : "55vw"}
+              priority={i === 0}
+              style={{ objectFit: "cover" }}
+            />
+          </div>
+        ))}
+
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "radial-gradient(ellipse at 50% 40%, rgba(251,246,238,0.25), transparent 60%)",
+          }}
+        />
+
+        <div className="ph-caption" style={{ bottom: 20, left: 20 }}>
+          {HERO_SLIDES[active].caption}
+        </div>
+
+        <div
+          style={{
+            position: "absolute",
+            bottom: 20,
+            right: 20,
+            display: "flex",
+            gap: 8,
+            zIndex: 1,
+          }}
+        >
+          {HERO_SLIDES.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setActive(i)}
+              aria-label={`Show slide ${i + 1}`}
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: "50%",
+                border: "none",
+                padding: 0,
+                cursor: "pointer",
+                background: i === active ? "var(--ivory)" : "rgba(251,246,238,0.4)",
+                transform: i === active ? "scale(1.3)" : "scale(1)",
+                transition: "all 200ms ease",
+              }}
+            />
+          ))}
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 const BrandLogo = ({ name, font, style }: { name: string; font: string; style?: CSSProperties }) => (
   <span
