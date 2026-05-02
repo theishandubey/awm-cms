@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useIsMobile } from "@/components/use-is-mobile";
 
 export function About() {
@@ -33,10 +34,19 @@ export function About() {
         <div
           className="ph ph-gold"
           style={{
+            position: "relative",
             height: isMobile ? 400 : 560,
             borderRadius: 24,
+            overflow: "hidden",
           }}
         >
+          <Image
+            src="/images/about/aastha.png"
+            alt="Aastha — founder of AWM Luxury, Lucknow studio"
+            fill
+            sizes={isMobile ? "100vw" : "42vw"}
+            style={{ objectFit: "cover" }}
+          />
           <div className="ph-caption">AASTHA · LKO STUDIO</div>
         </div>
       </section>

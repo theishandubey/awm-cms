@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { CSSProperties } from "react";
@@ -15,10 +16,18 @@ const HeroBridePortrait = ({ isMobile }: { isMobile: boolean }) => (
         width: "100%",
         height: "100%",
         borderRadius: 24,
-        background: "linear-gradient(160deg, #E8DCC6 0%, #C9A776 55%, #8A5F2E 100%)",
         overflow: "hidden",
+        position: "relative",
       }}
     >
+      <Image
+        src={isMobile ? "/images/hero/banner-1-phone.png" : "/images/hero/banner-1.png"}
+        alt="AWM bride — signature look"
+        fill
+        preload
+        sizes={isMobile ? "100vw" : "55vw"}
+        style={{ objectFit: "cover" }}
+      />
       <div
         style={{
           position: "absolute",
@@ -26,24 +35,6 @@ const HeroBridePortrait = ({ isMobile }: { isMobile: boolean }) => (
           background: "radial-gradient(ellipse at 50% 40%, rgba(251,246,238,0.25), transparent 60%)",
         }}
       />
-      <svg
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.18, mixBlendMode: "overlay" }}
-        viewBox="0 0 400 600"
-        preserveAspectRatio="none"
-      >
-        <defs>
-          <pattern id="filigree" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
-            <path
-              d="M 40 10 Q 65 20 60 40 Q 55 60 40 55 Q 25 50 30 40 Q 35 30 45 35"
-              fill="none"
-              stroke="#1A1410"
-              strokeWidth="0.5"
-            />
-            <circle cx="40" cy="40" r="2" fill="#1A1410" />
-          </pattern>
-        </defs>
-        <rect width="400" height="600" fill="url(#filigree)" />
-      </svg>
       <div className="ph-caption" style={{ bottom: 20, left: 20 }}>
         BRIDE · NISHA · JAIPUR 2025
       </div>
@@ -68,13 +59,18 @@ const BrandLogo = ({ name, font, style }: { name: string; font: string; style?: 
   </span>
 );
 
-const brandLogos: { name: string; font: string; style?: CSSProperties }[] = [
-  { name: "NARS", font: "Helvetica, Arial Black, sans-serif", style: { fontWeight: 900, letterSpacing: "0.05em" } },
-  { name: "Huda Beauty", font: '"Cormorant Garamond", serif', style: { fontStyle: "italic", textTransform: "none", fontSize: 26, letterSpacing: 0 } },
-  { name: "Dior", font: "Georgia, serif", style: { fontWeight: 400, letterSpacing: "0.3em", fontSize: 20 } },
+type BrandEntry = { name: string; img?: string; font?: string; style?: CSSProperties };
+
+const brandLogos: BrandEntry[] = [
+  { name: "NARS", img: "/images/brands/nars-cosmetics-logo.png" },
+  { name: "Huda Beauty", img: "/images/brands/huda-beauty-logo.png" },
+  { name: "Dior", img: "/images/brands/dior-logo.png" },
+  { name: "M·A·C", img: "/images/brands/mac-cosmetics-logo.png" },
+  { name: "Charlotte Tilbury", img: "/images/brands/charlotte-tilbury-logo.png" },
+  { name: "Maybelline", img: "/images/brands/maybelline-logo.png" },
+  { name: "L'Oréal", img: "/images/brands/loreal-logo.png" },
+  { name: "Sugar", img: "/images/brands/sugar-logo.png" },
   { name: "CHANEL", font: "Helvetica, Arial, sans-serif", style: { fontWeight: 500, letterSpacing: "0.35em", fontSize: 18 } },
-  { name: "M·A·C", font: "Helvetica, Arial Black, sans-serif", style: { fontWeight: 900, letterSpacing: "0.04em" } },
-  { name: "Charlotte Tilbury", font: '"Cormorant Garamond", serif', style: { fontStyle: "italic", textTransform: "none", fontSize: 24, letterSpacing: "0.02em" } },
   { name: "Kryolan", font: "Georgia, serif", style: { textTransform: "none", fontSize: 22, letterSpacing: "0.08em" } },
   { name: "Bobbi Brown", font: '"EB Garamond", serif', style: { textTransform: "none", fontSize: 24, letterSpacing: "0.02em" } },
   { name: "Forever 52", font: "Helvetica, Arial, sans-serif", style: { fontWeight: 600, letterSpacing: "0.08em" } },
@@ -277,7 +273,17 @@ export function Home() {
           <div className="marquee-track" style={{ gap: 72, alignItems: "center" }}>
             {[...brandLogos, ...brandLogos, ...brandLogos].map((b, i) => (
               <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 72 }}>
-                <BrandLogo name={b.name} font={b.font} style={b.style} />
+                {b.img ? (
+                  <Image
+                    src={b.img}
+                    alt={b.name}
+                    width={140}
+                    height={40}
+                    style={{ height: 32, width: "auto", objectFit: "contain" }}
+                  />
+                ) : (
+                  <BrandLogo name={b.name} font={b.font ?? "serif"} style={b.style} />
+                )}
                 <span style={{ color: "var(--gold)", opacity: 0.6 }}>◆</span>
               </span>
             ))}
@@ -402,14 +408,14 @@ export function Home() {
           className="hidden-scroll"
         >
           {[
-            ["Meera", "Royal Red · Jaipur", "ph-dark"],
-            ["Ananya", "Ivory Whisper · Goa", ""],
-            ["Riya", "Emerald Heirloom · LKO", "ph-gold"],
-            ["Priya", "Sindoori · Delhi", ""],
-            ["Nisha", "Champagne · Udaipur", "ph-dark"],
-            ["Tanvi", "Rose Oud · Hyderabad", ""],
-          ].map(([name, sub, cls], i) => (
-            <div key={String(name)} style={{ flex: "0 0 auto", width: isMobile ? 240 : 340 }}>
+            { name: "Meera", sub: "Royal Red · Jaipur", cls: "ph-dark", img: "/images/portfolio/bento-1.jpg" },
+            { name: "Ananya", sub: "Ivory Whisper · Goa", cls: "", img: "/images/portfolio/bento-2.jpg" },
+            { name: "Riya", sub: "Emerald Heirloom · LKO", cls: "ph-gold", img: "/images/portfolio/bento-3.jpg" },
+            { name: "Priya", sub: "Sindoori · Delhi", cls: "", img: "/images/portfolio/bento-4.jpg" },
+            { name: "Nisha", sub: "Champagne · Udaipur", cls: "ph-dark", img: "/images/portfolio/bento-5.jpg" },
+            { name: "Tanvi", sub: "Rose Oud · Hyderabad", cls: "", img: "/images/portfolio/bento-6.jpg" },
+          ].map(({ name, sub, cls, img }, i) => (
+            <div key={name} style={{ flex: "0 0 auto", width: isMobile ? 240 : 340 }}>
               <div
                 className={`ph ${cls}`}
                 style={{
@@ -419,6 +425,13 @@ export function Home() {
                   position: "relative",
                 }}
               >
+                <Image
+                  src={img}
+                  alt={`${name} — ${sub}`}
+                  fill
+                  sizes={isMobile ? "240px" : "340px"}
+                  style={{ objectFit: "cover" }}
+                />
                 <div className="ph-caption">N° {String(i + 1).padStart(3, "0")}</div>
               </div>
               <div style={{ marginTop: 16, display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>

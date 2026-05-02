@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Diamond } from "@/components/ornaments";
@@ -163,11 +164,20 @@ export function Services() {
               <div
                 className="ph ph-dark"
                 style={{
+                  position: "relative",
                   aspectRatio: "3/4",
                   width: "100%",
                   borderRadius: 24,
+                  overflow: "hidden",
                 }}
               >
+                <Image
+                  src={`/images/portfolio/bento-${parseInt(s.n, 10)}.jpg`}
+                  alt={`${s.title} — signature look`}
+                  fill
+                  sizes={isMobile ? "100vw" : "30vw"}
+                  style={{ objectFit: "cover" }}
+                />
                 <div className="ph-caption">{s.title.toUpperCase()} · LOOK {s.n}</div>
               </div>
             </div>

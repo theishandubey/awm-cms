@@ -32,6 +32,10 @@ export const metadata: Metadata = {
   title: "AWM Luxury — Bridal Atelier",
   description:
     "An atelier devoted to the singular woman on her singular day — personalised mood-boarding, twenty-five artists, and the uncompromising hand of Aastha.",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Diamond } from "./ornaments";
@@ -13,6 +14,7 @@ export const REELS = [
     title: "Priya, before the baraat",
     caption: "A quiet moment before a very loud day.",
     cls: "ph-rose",
+    cover: "/images/portfolio/bento-7.jpg",
     duration: "0:47",
     views: "284K",
     cat: "BRIDAL",
@@ -24,6 +26,7 @@ export const REELS = [
     title: "The first stroke",
     caption: "Foundation, on unblended skin. Watch.",
     cls: "ph-maroon",
+    cover: "/images/portfolio/bento-8.jpg",
     duration: "0:23",
     views: "1.2M",
     cat: "TECHNIQUE",
@@ -35,6 +38,7 @@ export const REELS = [
     title: "Jaipur, at dawn",
     caption: "Destination brief: City Palace courtyard.",
     cls: "ph-dune",
+    cover: "/images/portfolio/look-10.jpg",
     duration: "1:12",
     views: "412K",
     cat: "DESTINATION",
@@ -46,6 +50,7 @@ export const REELS = [
     title: "The reveal",
     caption: "When the bride sees herself, we stop talking.",
     cls: "ph-gold",
+    cover: "/images/portfolio/look-11.jpg",
     duration: "0:38",
     views: "896K",
     cat: "MOMENTS",
@@ -57,6 +62,7 @@ export const REELS = [
     title: "Sangeet setup",
     caption: "Five looks. One morning. Backstage.",
     cls: "ph-ink",
+    cover: "/images/portfolio/look-12.jpg",
     duration: "1:05",
     views: "521K",
     cat: "BACKSTAGE",
@@ -68,6 +74,7 @@ export const REELS = [
     title: "Polki, up close",
     caption: "Heirloom, set for Ananya.",
     cls: "ph-rose",
+    cover: "/images/portfolio/look-13.jpg",
     duration: "0:19",
     views: "733K",
     cat: "DETAIL",
@@ -115,6 +122,13 @@ function ReelTile({ r }: { r: (typeof REELS)[number] }) {
           transition: "transform 0.8s cubic-bezier(.2,.7,.3,1)",
         }}
       >
+        <Image
+          src={r.cover}
+          alt={r.title}
+          fill
+          sizes="(max-width: 768px) 72vw, 33vw"
+          style={{ objectFit: "cover" }}
+        />
         <div className="ph-caption">N° {r.id}</div>
       </div>
 

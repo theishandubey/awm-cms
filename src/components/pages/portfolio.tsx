@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { ReelsSection } from "@/components/reels-section";
 import { useIsMobile } from "@/components/use-is-mobile";
@@ -12,21 +13,22 @@ type Item = {
   mood: string;
   span?: "tall" | "wide";
   cls?: string;
+  img: string;
 };
 
 const ITEMS: Item[] = [
-  { n: "001", name: "Meera", city: "Jaipur", cat: "Bridal", mood: "Royal Red", span: "tall", cls: "ph-dark" },
-  { n: "002", name: "Ananya", city: "Goa", cat: "Destination", mood: "Ivory Whisper", cls: "" },
-  { n: "003", name: "Riya", city: "Lucknow", cat: "Bridal", mood: "Emerald Heirloom", cls: "ph-gold", span: "wide" },
-  { n: "004", name: "Priya", city: "Delhi", cat: "Reception", mood: "Sindoori Rose", cls: "" },
-  { n: "005", name: "Nisha", city: "Udaipur", cat: "Bridal", mood: "Champagne", cls: "ph-dark", span: "tall" },
-  { n: "006", name: "Tanvi", city: "Hyderabad", cat: "Engagement", mood: "Rose Oud", cls: "" },
-  { n: "007", name: "Palak", city: "Lucknow", cat: "Bridal", mood: "Crimson Gold", cls: "ph-gold" },
-  { n: "008", name: "Sneha", city: "Pushkar", cat: "Haldi", mood: "Marigold Morning", cls: "" },
-  { n: "009", name: "Vanesha", city: "Mumbai", cat: "Reception", mood: "Midnight Pearl", cls: "ph-dark", span: "wide" },
-  { n: "010", name: "Mansi", city: "Lucknow", cat: "Bridal", mood: "Heirloom Ruby", cls: "" },
-  { n: "011", name: "Divya", city: "Bangalore", cat: "Engagement", mood: "Peach Silk", cls: "" },
-  { n: "012", name: "Aarti", city: "Rajasthan", cat: "Destination", mood: "Dunes", cls: "ph-gold", span: "tall" },
+  { n: "001", name: "Meera", city: "Jaipur", cat: "Bridal", mood: "Royal Red", span: "tall", cls: "ph-dark", img: "/images/portfolio/bento-1.jpg" },
+  { n: "002", name: "Ananya", city: "Goa", cat: "Destination", mood: "Ivory Whisper", cls: "", img: "/images/portfolio/bento-2.jpg" },
+  { n: "003", name: "Riya", city: "Lucknow", cat: "Bridal", mood: "Emerald Heirloom", cls: "ph-gold", span: "wide", img: "/images/portfolio/bento-3.jpg" },
+  { n: "004", name: "Priya", city: "Delhi", cat: "Reception", mood: "Sindoori Rose", cls: "", img: "/images/portfolio/bento-4.jpg" },
+  { n: "005", name: "Nisha", city: "Udaipur", cat: "Bridal", mood: "Champagne", cls: "ph-dark", span: "tall", img: "/images/portfolio/bento-5.jpg" },
+  { n: "006", name: "Tanvi", city: "Hyderabad", cat: "Engagement", mood: "Rose Oud", cls: "", img: "/images/portfolio/bento-6.jpg" },
+  { n: "007", name: "Palak", city: "Lucknow", cat: "Bridal", mood: "Crimson Gold", cls: "ph-gold", img: "/images/portfolio/bento-7.jpg" },
+  { n: "008", name: "Sneha", city: "Pushkar", cat: "Haldi", mood: "Marigold Morning", cls: "", img: "/images/portfolio/bento-8.jpg" },
+  { n: "009", name: "Vanesha", city: "Mumbai", cat: "Reception", mood: "Midnight Pearl", cls: "ph-dark", span: "wide", img: "/images/portfolio/bento-9.jpg" },
+  { n: "010", name: "Mansi", city: "Lucknow", cat: "Bridal", mood: "Heirloom Ruby", cls: "", img: "/images/portfolio/bento-10.jpg" },
+  { n: "011", name: "Divya", city: "Bangalore", cat: "Engagement", mood: "Peach Silk", cls: "", img: "/images/portfolio/look-01.jpg" },
+  { n: "012", name: "Aarti", city: "Rajasthan", cat: "Destination", mood: "Dunes", cls: "ph-gold", span: "tall", img: "/images/portfolio/look-02.jpg" },
 ];
 
 const FILTERS = ["All", "Bridal", "Reception", "Engagement", "Haldi", "Destination"];
@@ -122,8 +124,15 @@ export function Portfolio() {
                 <div
                   data-ph
                   className={`ph ${item.cls ?? ""}`}
-                  style={{ width: "100%", height: "100%", transition: "transform 0.6s cubic-bezier(.2,.7,.3,1)" }}
+                  style={{ width: "100%", height: "100%", transition: "transform 0.6s cubic-bezier(.2,.7,.3,1)", position: "relative" }}
                 >
+                  <Image
+                    src={item.img}
+                    alt={`${item.name} — ${item.mood}`}
+                    fill
+                    sizes={isMobile ? "50vw" : "25vw"}
+                    style={{ objectFit: "cover" }}
+                  />
                   <div className="ph-caption">N° {item.n}</div>
                   <div
                     style={{
@@ -182,7 +191,14 @@ export function Portfolio() {
               overflow: "hidden",
             }}
           >
-            <div className={`ph ${focused.cls ?? ""}`} style={{ minHeight: isMobile ? 300 : 600 }}>
+            <div className={`ph ${focused.cls ?? ""}`} style={{ minHeight: isMobile ? 300 : 600, position: "relative" }}>
+              <Image
+                src={focused.img}
+                alt={`${focused.name} — ${focused.mood}`}
+                fill
+                sizes="(min-width: 768px) 50vw, 92vw"
+                style={{ objectFit: "cover" }}
+              />
               <div className="ph-caption">N° {focused.n}</div>
             </div>
             <div style={{ padding: isMobile ? 28 : 48, display: "flex", flexDirection: "column" }}>

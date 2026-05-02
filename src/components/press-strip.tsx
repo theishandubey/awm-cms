@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { Diamond } from "./ornaments";
 import { useIsMobile } from "./use-is-mobile";
@@ -131,12 +132,21 @@ const WeddingWireLogo = ({ h = 28, color = "currentColor" }: { h?: number; color
   </svg>
 );
 
-const PRESS = [
+type PressEntry = {
+  name: string;
+  Logo?: ({ h, color }: { h?: number; color?: string }) => React.ReactElement;
+  img?: string;
+  quote: string;
+  year: string;
+  h: number;
+};
+
+const PRESS: PressEntry[] = [
   { name: "Forbes", Logo: ForbesLogo, quote: "India's quietly influential atelier", year: "2024", h: 36 },
-  { name: "Hindustan Times", Logo: HindustanTimesLogo, quote: "Lucknow's most requested bridal house", year: "2024", h: 44 },
-  { name: "The Hindu", Logo: TheHinduLogo, quote: "Where artistry meets heritage", year: "2023", h: 48 },
-  { name: "WedMeGood", Logo: WedMeGoodLogo, quote: "A Top 10 bridal artist of the year", year: "2023", h: 34 },
-  { name: "WeddingWire.in", Logo: WeddingWireLogo, quote: "Couple's Choice Award", year: "2022", h: 34 },
+  { name: "Hindustan Times", img: "/images/press/hindustan-times.png", quote: "Lucknow's most requested bridal house", year: "2024", h: 44 },
+  { name: "The Hindu", img: "/images/press/the-hindu.png", quote: "Where artistry meets heritage", year: "2023", h: 48 },
+  { name: "WedMeGood", img: "/images/press/wed-me-good.svg", quote: "A Top 10 bridal artist of the year", year: "2023", h: 34 },
+  { name: "WeddingWire.in", img: "/images/press/weddingwire.svg", quote: "Couple's Choice Award", year: "2022", h: 34 },
 ];
 
 export function PressStrip() {
@@ -246,7 +256,18 @@ export function PressStrip() {
                   transform: hovered === i ? "translateY(-2px)" : "none",
                 }}
               >
-                <Logo h={p.h} />
+                {p.img ? (
+                  <Image
+                    src={p.img}
+                    alt={p.name}
+                    width={p.h * 4}
+                    height={p.h}
+                    style={{ height: p.h, width: "auto", objectFit: "contain" }}
+                    unoptimized={p.img.endsWith(".svg")}
+                  />
+                ) : Logo ? (
+                  <Logo h={p.h} />
+                ) : null}
               </div>
               <div
                 style={{
