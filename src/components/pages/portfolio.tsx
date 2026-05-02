@@ -27,8 +27,16 @@ const ITEMS: Item[] = [
   { n: "008", name: "Sneha",   city: "Pushkar",   cat: "Haldi",       mood: "Marigold Morning", img: "/images/portfolio/bento-8.jpg",  width: 1667, height: 1500 },
   { n: "009", name: "Vanesha", city: "Mumbai",    cat: "Reception",   mood: "Midnight Pearl",   img: "/images/portfolio/bento-9.jpg",  width: 1667, height: 1500 },
   { n: "010", name: "Mansi",   city: "Lucknow",   cat: "Bridal",      mood: "Heirloom Ruby",    img: "/images/portfolio/bento-10.jpg", width: 1667, height: 1500 },
-  { n: "011", name: "Divya",   city: "Bangalore", cat: "Engagement",  mood: "Peach Silk",       img: "/images/portfolio/look-01.jpg",  width: 3950, height: 2960 },
-  { n: "012", name: "Aarti",   city: "Rajasthan", cat: "Destination", mood: "Dunes",            img: "/images/portfolio/look-02.jpg",  width: 3950, height: 2960 },
+  { n: "011", name: "Divya",    city: "Bangalore",   cat: "Engagement",  mood: "Peach Silk",       img: "/images/portfolio/look-01.jpg",  width: 3950, height: 2960 },
+  { n: "012", name: "Aarti",    city: "Rajasthan",   cat: "Destination", mood: "Dunes",            img: "/images/portfolio/look-02.jpg",  width: 3950, height: 2960 },
+  { n: "013", name: "Kavya",    city: "Jodhpur",     cat: "Bridal",      mood: "Saffron Veil",     img: "/images/portfolio/look-03.jpg",  width: 3950, height: 2960 },
+  { n: "014", name: "Ishita",   city: "Mumbai",      cat: "Reception",   mood: "Onyx Bloom",       img: "/images/portfolio/look-04.jpg",  width: 3950, height: 2960 },
+  { n: "015", name: "Saanvi",   city: "Varanasi",    cat: "Bridal",      mood: "Vermilion Vow",    img: "/images/portfolio/look-05.jpg",  width: 3950, height: 6160 },
+  { n: "016", name: "Tara",     city: "Bangalore",   cat: "Engagement",  mood: "Almond Glow",      img: "/images/portfolio/look-10.jpg",  width: 3950, height: 2960 },
+  { n: "017", name: "Anaisha",  city: "Kochi",       cat: "Bridal",      mood: "Velvet Dawn",      img: "/images/portfolio/look-11.jpg",  width: 3950, height: 6160 },
+  { n: "018", name: "Ira",      city: "Pondicherry", cat: "Destination", mood: "Sea Mist",         img: "/images/portfolio/look-12.jpg",  width: 3950, height: 2960 },
+  { n: "019", name: "Pia",      city: "Calcutta",    cat: "Haldi",       mood: "Saffron Sun",      img: "/images/portfolio/look-13.jpg",  width: 3950, height: 2960 },
+  { n: "020", name: "Reva",     city: "Shimla",      cat: "Reception",   mood: "Pearl Frost",      img: "/images/portfolio/look-14.jpg",  width: 3950, height: 2960 },
 ];
 
 const FILTERS = ["All", "Bridal", "Reception", "Engagement", "Haldi", "Destination"];
