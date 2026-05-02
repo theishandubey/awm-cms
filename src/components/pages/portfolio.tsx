@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { ReelsSection } from "@/components/reels-section";
 import { useIsMobile } from "@/components/use-is-mobile";
 
@@ -48,23 +48,11 @@ export function Portfolio() {
   const isPhone = useIsMobile(768);
   const [filter, setFilter] = useState("All");
   const [focused, setFocused] = useState<Item | null>(null);
-  const [carouselIdx, setCarouselIdx] = useState(0);
 
   const filtered = useMemo(
     () => (filter === "All" ? ITEMS : ITEMS.filter((i) => i.cat === filter)),
     [filter]
   );
-
-  useEffect(() => {
-    if (!isPhone || filtered.length <= 1) return;
-    const id = setInterval(() => {
-      setCarouselIdx((prev) => (prev + 1) % filtered.length);
-    }, 4000);
-    return () => clearInterval(id);
-  }, [isPhone, filtered.length]);
-
-  const safeIdx = filtered.length === 0 ? 0 : carouselIdx % filtered.length;
-  const carouselItem = filtered[safeIdx];
 
   const columns: Item[][] = useMemo(() => {
     const cols: Item[][] = [[], [], []];
@@ -103,10 +91,7 @@ export function Portfolio() {
           {FILTERS.map((f) => (
             <div
               key={f}
-              onClick={() => {
-                setFilter(f);
-                setCarouselIdx(0);
-              }}
+              onClick={() => setFilter(f)}
               style={{
                 padding: "10px 22px",
                 border: "1px solid " + (filter === f ? "var(--ink)" : "var(--line)"),
@@ -129,58 +114,14 @@ export function Portfolio() {
 
       <section style={{ padding: isPhone ? "0 20px 80px" : "0 48px 120px" }}>
         {isPhone ? (
-          <div style={{ width: "100%", maxWidth: 384, margin: "0 auto" }}>
-            {carouselItem && (
-              <div
-                onClick={() => setFocused(carouselItem)}
-                style={{ cursor: "pointer", borderRadius: 24, overflow: "hidden" }}
-              >
-                <Image
-                  src={carouselItem.img}
-                  alt={`${carouselItem.name} — ${carouselItem.mood}`}
-                  width={carouselItem.width}
-                  height={carouselItem.height}
-                  sizes="100vw"
-                  priority
-                  style={{
-                    width: "100%",
-                    height: "auto",
-                    display: "block",
-                    borderRadius: 24,
-                    boxShadow: "0 18px 45px rgba(0,0,0,0.18)",
-                  }}
-                />
-              </div>
-            )}
-            {filtered.length > 1 && (
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  gap: 12,
-                  marginTop: 24,
-                }}
-              >
-                {filtered.map((item, idx) => (
-                  <button
-                    key={item.n}
-                    onClick={() => setCarouselIdx(idx)}
-                    aria-label={`Show look ${item.n}`}
-                    style={{
-                      height: 10,
-                      width: idx === safeIdx ? 32 : 10,
-                      borderRadius: 999,
-                      background:
-                        idx === safeIdx ? "var(--gold-deep)" : "var(--line)",
-                      border: "none",
-                      padding: 0,
-                      cursor: "pointer",
-                      transition: "all 0.25s cubic-bezier(.2,.7,.3,1)",
-                    }}
-                  />
-                ))}
-              </div>
-            )}
+          <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+            {filtered.map((item) => (
+              <BentoTile
+                key={item.n}
+                item={item}
+                onClick={() => setFocused(item)}
+              />
+            ))}
           </div>
         ) : (
           <div
