@@ -10,20 +10,20 @@ import { useIsMobile } from "@/components/use-is-mobile";
 
 const HERO_SLIDES = [
   {
-    src: "/images/hero/banner-1.png",
-    srcMobile: "/images/hero/banner-1-phone.png",
+    src: "/images/hero/banner-1-phone.png",
+    srcMobile: "/images/hero/banner-1-ipad.png",
     alt: "AWM bride — signature look",
     caption: "BRIDE · NISHA · JAIPUR 2025",
   },
   {
-    src: "/images/hero/banner-2.png",
-    srcMobile: "/images/hero/banner-2-phone.png",
+    src: "/images/hero/banner-2-phone.png",
+    srcMobile: "/images/hero/banner-2-ipad.png",
     alt: "AWM bride — second signature",
     caption: "BRIDE · 002",
   },
   {
-    src: "/images/hero/banner-3.png",
-    srcMobile: "/images/hero/banner-3-phone.png",
+    src: "/images/hero/banner-3-phone.png",
+    srcMobile: "/images/hero/banner-3-ipad.png",
     alt: "AWM bride — third signature",
     caption: "BRIDE · 003",
   },
