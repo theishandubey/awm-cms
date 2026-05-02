@@ -257,7 +257,7 @@ export function Home() {
         style={{
           minHeight: "100vh",
           position: "relative",
-          padding: isMobile ? "100px 20px 40px" : isTablet ? "96px 32px 48px" : "96px 48px 48px",
+          padding: isMobile ? "100px 20px 40px" : isTablet ? "132px 32px 48px" : "96px 48px 48px",
           display: "grid",
           gridTemplateColumns: singleCol ? "1fr" : "1fr 1.1fr",
           gap: singleCol ? 40 : 48,
