@@ -82,7 +82,7 @@ const HeroBridePortrait = ({ isMobile }: { isMobile: boolean }) => {
           }}
         />
 
-        <div className="ph-caption" style={{ bottom: 20, left: 20 }}>
+        <div className="ph-caption" style={{ top: 20, right: 20, bottom: "auto", left: "auto" }}>
           {HERO_SLIDES[active].caption}
         </div>
 
